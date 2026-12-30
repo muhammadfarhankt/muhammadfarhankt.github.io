@@ -1,573 +1,647 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Muhammad Farhan KT — software engineer and technical educator based in the UAE." />
+    <meta name="description" content="Muhammad Farhan KT — AI-enabled software engineer, Golang & Python backend developer, and technical educator based in Abu Dhabi, UAE." />
     <title>Muhammad Farhan KT — Software Engineer</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23171915'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='central' text-anchor='middle' fill='%23f4f1e8' font-family='sans-serif' font-size='32' font-weight='600'%3EM%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='central' text-anchor='middle' fill='%23f5f5f4' font-family='Georgia,serif' font-size='34'%3EM%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch (e) {}
+    </script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="noise" aria-hidden="true"></div>
-    <header class="nav-wrap">
-      <nav class="nav container" aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="Home">
-          <span class="brand-mark">M</span>
-          <span>Farhan KT</span>
-        </a>
-        <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false">
-          <span></span><span></span>
-        </button>
-        <div class="nav-links">
-          <a href="#about">About</a>
-          <a href="#work">Work</a>
-          <a href="#journey">Journey</a>
-          <a href="#community">Community</a>
-          <a href="#videos">Videos</a>
-          <a href="#stack">Stack</a>
-          <a class="nav-cta" href="mailto:farhanlatheefkt@gmail.com">Let’s talk <span>↗</span></a>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <nav class="nav" aria-label="Primary">
+          <a href="#home" class="nav-link active" data-nav="home">Home</a>
+          <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+          <a href="#experience" class="nav-link" data-nav="experience">Experience</a>
+          <a href="#videos" class="nav-link" data-nav="videos">Videos</a>
+          <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn cmd-trigger" id="cmd-open" aria-label="Open command palette (Command+K)" title="Search (⌘K)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <kbd>⌘K</kbd>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
         </div>
-      </nav>
+      </div>
     </header>
 
-    <main id="top">
-      <section class="hero container">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> Available for interesting work</p>
-          <h1>Building systems.<br /><em>Sharing knowledge.</em></h1>
-          <p class="hero-intro">Software engineer creating reliable systems, open-source learning resources, and practical tech content.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work">Explore my work <span>↓</span></a>
-            <div class="hero-links">
-              <a class="text-link" href="https://github.com/muhammadfarhankt" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-              <a class="text-link" href="https://www.linkedin.com/in/muhammadfarhankt/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
-            </div>
-          </div>
+    <main id="main" class="rail">
+      <!-- HERO -->
+      <section id="home" class="hero">
+        <div class="banner banner-grid" aria-hidden="true">
+          <span class="banner-status">
+            <svg class="uae-flag" viewBox="0 0 24 16" width="16" height="11" aria-hidden="true" focusable="false">
+              <rect x="6" y="0" width="18" height="5.34" fill="#00732f" />
+              <rect x="6" y="5.33" width="18" height="5.34" fill="#ffffff" />
+              <rect x="6" y="10.66" width="18" height="5.34" fill="#000000" />
+              <rect x="0" y="0" width="6" height="16" fill="#ff0000" />
+            </svg>
+            BUILDING · ABU DHABI
+          </span>
         </div>
-        <aside class="hero-card" aria-label="Profile summary">
-          <div class="portrait-wrap">
-            <img src="https://avatars.githubusercontent.com/u/50117098?v=4" alt="Muhammad Farhan KT" />
-            <span class="portrait-tag">Based in UAE</span>
-          </div>
-          <div class="profile-meta">
-            <div>
-              <span class="meta-label">Role</span>
-              <strong>Software Engineer</strong>
-            </div>
-            <div>
-              <span class="meta-label">Focus</span>
-              <strong>Systems · APIs · AI</strong>
-            </div>
-          </div>
-        </aside>
-      </section>
 
-      <section class="ticker" aria-label="Skills">
-        <div class="ticker-track">
-          <span>SOFTWARE</span><b>✦</b><span>SYSTEMS</span><b>✦</b><span>OPEN SOURCE</span><b>✦</b><span>TEACHING</span><b>✦</b><span>AI</span><b>✦</b>
-          <span>SOFTWARE</span><b>✦</b><span>SYSTEMS</span><b>✦</b><span>OPEN SOURCE</span><b>✦</b><span>TEACHING</span><b>✦</b><span>AI</span><b>✦</b>
-        </div>
-      </section>
+        <div class="hero-body">
+          <div class="hero-id">
+            <img class="avatar" src="https://avatars.githubusercontent.com/u/50117098?v=4" alt="Muhammad Farhan KT" width="96" height="96" />
+            <div class="hero-title-group">
+              <h1>Muhammad Farhan KT</h1>
+              <p class="hero-role">Software Engineer · Golang / Python / AI · 42 Abu Dhabi</p>
+            </div>
+          </div>
 
-      <section class="about section container" id="about">
-        <div class="section-heading reveal">
-          <p class="kicker">01 / About</p>
-          <h2>A builder with a <em>teacher’s mindset.</em></h2>
-        </div>
-        <div class="about-grid">
-          <p class="about-lead reveal">I enjoy turning complex technical ideas into systems that work—and resources that make learning easier.</p>
-          <div class="about-copy reveal">
-            <p>I’m currently a learner and developer at <strong>42 Abu Dhabi</strong>, where I’m sharpening my problem-solving through projects built from the ground up.</p>
-            <p>My path has also taken me through IT support and optical networking, giving me a practical understanding of infrastructure beyond the code. I create programming tutorials in Malayalam and contribute to open-source learning content.</p>
-            <a class="text-link" href="https://www.youtube.com/@TechDoctorMalayalam" target="_blank" rel="noreferrer">Watch my tutorials <span>↗</span></a>
+          <div class="hero-meta">
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Abu Dhabi, UAE
+            </span>
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="local-time">--:-- GST</span>
+            </span>
+          </div>
+
+          <div class="hero-links">
+            <a class="btn-primary" href="#projects">Explore work ↓</a>
+            <a class="pill-link" href="https://github.com/muhammadfarhankt" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a class="pill-link" href="https://www.linkedin.com/in/muhammadfarhankt/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a class="pill-link" href="https://leetcode.com/u/muhammadfarhankt/" target="_blank" rel="noreferrer">LeetCode ↗</a>
           </div>
         </div>
       </section>
 
-      <section class="work section" id="work">
-        <div class="container">
-          <div class="section-heading work-heading reveal">
-            <p class="kicker">02 / Selected work</p>
-            <h2>Products I <em>worked on.</em></h2>
-          </div>
+      <div class="stripe" aria-hidden="true"></div>
 
-          <div class="product-grid">
-            <article class="product-card reveal">
-              <div class="project-top">
-                <span class="project-number">01</span>
-                <span class="project-type">SaaS · Non-profit</span>
-              </div>
-              <a class="product-shot" href="https://hibah.co.in/" target="_blank" rel="noreferrer" aria-label="Open Hibah live site">
-                <img src="assets/projects/hibah.png" alt="Hibah recurring donor operations platform screenshot" loading="lazy" />
-              </a>
-              <div class="project-content">
-                <h3>Hibah</h3>
-                <p>Recurring donor operations platform replacing spreadsheets with passwordless donor links, manual UPI UTR verification, one-click WhatsApp reminders, and auto-generated gratitude posters — zero payment-gateway fees.</p>
-              </div>
-              <div class="project-footer">
-                <div class="tags"><span>SaaS</span><span>UPI</span><span>WhatsApp</span></div>
-                <a href="https://hibah.co.in/" target="_blank" rel="noreferrer" aria-label="Visit Hibah">↗</a>
-              </div>
-            </article>
-
-            <article class="product-card reveal">
-              <div class="project-top">
-                <span class="project-number">02</span>
-                <span class="project-type">Operations · Fuel Retail</span>
-              </div>
-              <a class="product-shot" href="https://pumpos.in/" target="_blank" rel="noreferrer" aria-label="Open PumpOS live site">
-                <img src="assets/projects/pumpos.png" alt="PumpOS petrol pump shift closing software screenshot" loading="lazy" />
-              </a>
-              <div class="project-content">
-                <h3>PumpOS</h3>
-                <p>Independent operating software for Indian petrol pump dealers (IOCL, BPCL, HPCL, Jio-bp, Nayara) to close shifts from any phone — tracking nozzles, cash notes, tank dips, UPI, DSR, credit book, and Tally exports.</p>
-              </div>
-              <div class="project-footer">
-                <div class="tags"><span>Operations</span><span>GST</span><span>Tally</span></div>
-                <a href="https://pumpos.in/" target="_blank" rel="noreferrer" aria-label="Visit PumpOS">↗</a>
-              </div>
-            </article>
-
-            <article class="product-card reveal">
-              <div class="project-top">
-                <span class="project-number">03</span>
-                <span class="project-type">Desktop POS · Retail</span>
-              </div>
-              <a class="product-shot" href="https://nafid.emirateswebfusion.com/" target="_blank" rel="noreferrer" aria-label="Open Nafid POS live site">
-                <img src="assets/projects/nafid.png" alt="Nafid POS retail billing and shop management software screenshot" loading="lazy" />
-              </a>
-              <div class="project-content">
-                <h3>Nafid POS</h3>
-                <p>Offline-first retail billing, POS, and shop management ecosystem with cloud sync, retail and wholesale pricing tiers, combo offers, inventory tracking, and GST reporting exports. Distributed via Emirates Web Fusion.</p>
-              </div>
-              <div class="project-footer">
-                <div class="tags"><span>POS</span><span>GST Billing</span><span>Offline-first</span></div>
-                <a href="https://nafid.emirateswebfusion.com/" target="_blank" rel="noreferrer" aria-label="Visit Nafid POS">↗</a>
-              </div>
-            </article>
-
-            <article class="product-card reveal">
-              <div class="project-top">
-                <span class="project-number">04</span>
-                <span class="project-type">Management · Web App</span>
-              </div>
-              <a class="product-shot" href="https://speedtype-dash.vercel.app/s/speedtype-main" target="_blank" rel="noreferrer" aria-label="Open SpeedType Dash live site">
-                <img src="assets/projects/speedtype.png" alt="SpeedType Main typing centre public services portal screenshot" loading="lazy" />
-              </a>
-              <div class="project-content">
-                <h3>SpeedType Dash</h3>
-                <p>Typing centre management software and public service portal for UAE visa applications, company licensing, and PRO services — complete with service search, category filters, and direct WhatsApp inquiries.</p>
-              </div>
-              <div class="project-footer">
-                <div class="tags"><span>Web App</span><span>Service Portal</span><span>Workflows</span></div>
-                <a href="https://speedtype-dash.vercel.app/s/speedtype-main" target="_blank" rel="noreferrer" aria-label="Visit SpeedType Dash">↗</a>
-              </div>
-            </article>
-
-            <article class="product-card reveal">
-              <div class="project-top">
-                <span class="project-number">05</span>
-                <span class="project-type">Matrimony · Web App</span>
-              </div>
-              <a class="product-shot" href="https://kufu-test.indiasouthcentral.cloudapp.azure.com/app/discover" target="_blank" rel="noreferrer" aria-label="Open Kufu Matrimony live site">
-                <img src="assets/projects/kufu.png" alt="Kufu Matrimony profile discovery and search filters screenshot" loading="lazy" />
-              </a>
-              <div class="project-content">
-                <h3>Kufu Matrimony</h3>
-                <p>Privacy-first matchmaking platform with multi-criteria discovery filters (religion, age, height, Kerala districts), WhatsApp OTP &amp; Google sign-in, and gated photos and contact details.</p>
-              </div>
-              <div class="project-footer">
-                <div class="tags"><span>Matrimony</span><span>Privacy-first</span><span>Azure</span></div>
-                <a href="https://kufu-test.indiasouthcentral.cloudapp.azure.com/app/discover" target="_blank" rel="noreferrer" aria-label="Visit Kufu Matrimony">↗</a>
-              </div>
-            </article>
-          </div>
-
-          <p class="sub-kicker reveal">Open source &amp; marketplace projects</p>
-          <div class="project-grid">
-            <article class="project-card reveal">
-              <div class="project-top">
-                <span class="project-number">06</span>
-                <span class="project-type">Marketplace · Go</span>
-              </div>
-              <div class="project-content">
-                <div class="project-icon nft-icon">NFT</div>
-                <h3>NFT Bidding Platform</h3>
-                <p>User-centric NFT marketplace to mint, sell, buy, and re-sell digital assets, with Google Cloud Storage, Razorpay payments, gRPC/MongoDB, and GKE deployment.</p>
-              </div>
-              <div class="project-footer">
-                <div class="tags"><span>Golang</span><span>Kubernetes</span><span>GCP</span></div>
-                <a href="https://github.com/muhammadfarhankt/NFT-Bidding-Platform" target="_blank" rel="noreferrer" aria-label="View NFT Bidding Platform on GitHub">↗</a>
-              </div>
-            </article>
-
-            <article class="project-card reveal">
-              <div class="project-top">
-                <span class="project-number">07</span>
-                <span class="project-type">E-Commerce · Full stack</span>
-              </div>
-              <div class="project-content">
-                <div class="project-icon arena-icon">NA</div>
-                <h3>NFT Arena</h3>
-                <p>E-commerce NFT selling platform built with Node.js, Express.js, and MongoDB, hosted on AWS EC2 with Razorpay payment gateway integration.</p>
-              </div>
-              <div class="project-footer">
-                <div class="tags"><span>Node.js</span><span>MongoDB</span><span>AWS EC2</span></div>
-                <a href="https://github.com/muhammadfarhankt/NFT_Arena" target="_blank" rel="noreferrer" aria-label="View NFT Arena on GitHub">↗</a>
-              </div>
-            </article>
-
-            <article class="project-card reveal">
-              <div class="project-top">
-                <span class="project-number">08</span>
-                <span class="project-type">Open source · Education</span>
-              </div>
-              <div class="project-content">
-                <div class="project-icon go-icon">DSA</div>
-                <h3>DSA Roadmap</h3>
-                <p>A beginner-friendly DSA and LeetCode learning path, organized by increasing complexity.</p>
-              </div>
-              <div class="project-footer">
-                <div class="tags"><span>Golang</span><span>Algorithms</span><span>LeetCode</span></div>
-                <a href="https://github.com/muhammadfarhankt/Data-Structures-Algoithms-Resource-for-Beginners" target="_blank" rel="noreferrer" aria-label="View DSA Roadmap on GitHub">↗</a>
-              </div>
-            </article>
-          </div>
-
-          <a class="button button-outline" href="https://github.com/muhammadfarhankt?tab=repositories" target="_blank" rel="noreferrer">View all repositories <span>↗</span></a>
-        </div>
-      </section>
-
-      <section class="journey section container" id="journey">
-        <div class="section-heading reveal">
-          <p class="kicker">03 / Journey</p>
-          <h2>Experience &amp; <em>education.</em></h2>
-        </div>
-
-        <div class="journey-grid">
-          <div class="journey-col reveal">
-            <h3 class="journey-label">Experience</h3>
-            <ol class="timeline">
-              <li class="timeline-item">
-                <span class="timeline-date">Jun 2025 – Present</span>
-                <div class="timeline-body">
-                  <h4>Software Engineer</h4>
-                  <p class="timeline-org">Emirates Web Fusion · Abu Dhabi, UAE</p>
-                </div>
-              </li>
-              <li class="timeline-item">
-                <span class="timeline-date">Aug 2019 – Present</span>
-                <div class="timeline-body">
-                  <h4>Tech YouTuber</h4>
-                  <p class="timeline-org">Tech Doctor Malayalam · Self-employed</p>
-                  <p class="timeline-desc">Beginner-friendly programming, LeetCode, and networking tutorials in Malayalam for 5K+ subscribers.</p>
-                </div>
-              </li>
-              <li class="timeline-item">
-                <span class="timeline-date">Oct 2024 – Apr 2025</span>
-                <div class="timeline-body">
-                  <h4>Blockchain Developer</h4>
-                  <p class="timeline-org">OmniFlix Network · Dubai, UAE (Remote)</p>
-                  <p class="timeline-desc">Worked on migrating the blockchain indexer from Node.js to Golang in the Cosmos ecosystem.</p>
-                </div>
-              </li>
-              <li class="timeline-item">
-                <span class="timeline-date">Oct 2022 – Sep 2024</span>
-                <div class="timeline-body">
-                  <h4>Junior Software Developer &amp; Intern</h4>
-                  <p class="timeline-org">Packapeer · Kozhikode &amp; Bengaluru</p>
-                  <p class="timeline-desc">Built an NFT selling platform in Node.js and a Clean Architecture NFT bidding microservice in Golang with gRPC, Docker, Kubernetes, AWS, and GCP.</p>
-                </div>
-              </li>
-              <li class="timeline-item">
-                <span class="timeline-date">Sep 2021 – Aug 2022</span>
-                <div class="timeline-body">
-                  <h4>Information Technology Staff</h4>
-                  <p class="timeline-org">AL NOOR · UAE</p>
-                  <p class="timeline-desc">Diagnosed software, hardware, and networking issues on-site and via remote-access systems.</p>
-                </div>
-              </li>
-              <li class="timeline-item">
-                <span class="timeline-date">Aug 2020 – Jul 2021</span>
-                <div class="timeline-body">
-                  <h4>Junior Network Engineer</h4>
-                  <p class="timeline-org">World Vision Network</p>
-                  <p class="timeline-desc">Managed optical fiber xPON FTTH/OLT/ONU/ONT systems, Cisco &amp; Huawei gigabit switches, and hosted technical product configuration demos.</p>
-                </div>
-              </li>
-              <li class="timeline-item">
-                <span class="timeline-date">Jul 2019 – Dec 2019</span>
-                <div class="timeline-body">
-                  <h4>Intern</h4>
-                  <p class="timeline-org">Keltron IT Education Center · Kozhikode</p>
-                  <p class="timeline-desc">LAMP stack (Linux, Apache, MySQL, PHP), Laravel, WordPress, C, and shell scripting.</p>
-                </div>
-              </li>
-              <li class="timeline-item">
-                <span class="timeline-date">May 2013 – Apr 2015</span>
-                <div class="timeline-body">
-                  <h4>Internship Trainee</h4>
-                  <p class="timeline-org">Bharat Sanchar Nigam Limited (BSNL)</p>
-                  <p class="timeline-desc">IT hardware &amp; networking training alongside British Council English communication.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <div class="journey-col reveal">
-            <h3 class="journey-label">Education</h3>
-            <ol class="timeline">
-              <li class="timeline-item">
-                <span class="timeline-date">Jun 2025 – Present</span>
-                <div class="timeline-body">
-                  <h4>Mastery in AI &amp; Software Engineering</h4>
-                  <p class="timeline-org">42 Abu Dhabi</p>
-                  <p class="timeline-desc">Peer-to-peer engineering curriculum focused on building systems from the ground up.</p>
-                </div>
-              </li>
-              <li class="timeline-item">
-                <span class="timeline-date">B.Tech</span>
-                <div class="timeline-body">
-                  <h4>Information Technology</h4>
-                  <p class="timeline-org">Government Engineering College Idukki</p>
-                  <p class="timeline-desc">Academic projects: Disaster &amp; Crisis Management System using IoT, and Emergency Patient Shifting System with live ambulance tracking.</p>
-                </div>
-              </li>
-            </ol>
-
-            <h3 class="journey-label journey-label-spaced">Certifications &amp; Languages</h3>
-            <div class="cert-list">
-              <div class="cert-item">
-                <h4>Aptis English Language Test</h4>
-                <p>British Council · Mar 2015</p>
-              </div>
-              <div class="cert-item">
-                <h4>High School Student Trainer &amp; Malayalam Typing</h4>
-                <p>IT@School Project, Government of Kerala</p>
-              </div>
-              <div class="cert-item">
-                <h4>Languages</h4>
-                <p>English · Malayalam · Arabic</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="community section" id="community">
-        <div class="container">
-          <div class="section-heading work-heading reveal">
-            <p class="kicker">04 / Writing &amp; Community</p>
-            <h2>Sharing, speaking<br />&amp; <em>milestones.</em></h2>
-          </div>
-
-          <div class="milestone-grid reveal">
-            <div class="milestone-card">
-              <strong>365 Days</strong>
-              <span>LeetCode consistency badge &amp; curated 112-problem DSA sheet</span>
-            </div>
-            <div class="milestone-card">
+      <!-- ABOUT -->
+      <section id="about">
+        <h2 class="section-title">About</h2>
+        <div class="section-body about-text">
+          <p>
+            I build reliable backend systems, cloud-ready products, and open-source learning resources.
+            Currently a software engineer at <strong>Emirates Web Fusion</strong> and advancing my systems
+            engineering foundations at <strong>42 Abu Dhabi</strong>.
+          </p>
+          <p>
+            Before going deep into Go, backend microservices, and blockchain indexing, I worked in IT
+            support and optical fiber networking — giving me practical instincts beyond the codebase.
+            I also teach programming in Malayalam on <strong>Tech Doctor Malayalam</strong> (5K+ subscribers).
+          </p>
+          <div class="about-stats">
+            <a class="stat stat-link" href="https://leetcode.com/u/muhammadfarhankt/" target="_blank" rel="noreferrer">
+              <strong>365</strong>
+              <span>Day LeetCode <span class="nowrap">badge&nbsp;↗</span></span>
+            </a>
+            <div class="stat">
               <strong>5K+</strong>
-              <span>Subscribers on Tech Doctor Malayalam</span>
+              <span>YouTube subscribers</span>
             </div>
-            <div class="milestone-card">
-              <strong>1st Place</strong>
-              <span>Captured the Flag — Exploit3rs Workshop, 42 Abu Dhabi</span>
+            <div class="stat">
+              <strong>1st</strong>
+              <span>Exploit3rs CTF · 42 AD</span>
             </div>
-            <div class="milestone-card">
+            <div class="stat">
               <strong>Top 2%</strong>
-              <span>2024 Coding Wrapped · 84 stars earned · Top language: Go</span>
+              <span>2024 Coding Wrapped</span>
             </div>
-          </div>
-
-          <div class="community-grid">
-            <article class="community-card reveal">
-              <div class="project-top">
-                <span class="project-number">Article</span>
-                <span class="project-type">Dec 2023 · 3 min read</span>
-              </div>
-              <div class="community-body">
-                <h3>Why is Golang written in Golang itself?</h3>
-                <p>A breakdown of Go compiler bootstrapping (C to self-hosting Go), maintainability, cross-platform portability, and language maturity.</p>
-              </div>
-              <div class="project-footer">
-                <div class="tags"><span>Golang</span><span>Compilers</span></div>
-                <a href="https://www.linkedin.com/pulse/why-golang-written-itself-muhammad-farhan-kt-rrnbc/" target="_blank" rel="noreferrer" aria-label="Read article on LinkedIn">↗</a>
-              </div>
-            </article>
-
-            <article class="community-card reveal">
-              <div class="project-top">
-                <span class="project-number">Speaking</span>
-                <span class="project-type">Khalifa University</span>
-              </div>
-              <div class="community-body">
-                <h3>“5 Whys of CTF”</h3>
-                <p>Invited speaker alongside Leetsec (42 Abu Dhabi Cybersecurity Club) introducing capture-the-flag problem solving to students at Khalifa University.</p>
-              </div>
-              <div class="project-footer">
-                <div class="tags"><span>Cybersecurity</span><span>CTF</span></div>
-                <a href="https://www.linkedin.com/in/muhammadfarhankt/recent-activity/all/" target="_blank" rel="noreferrer" aria-label="View speaking activity on LinkedIn">↗</a>
-              </div>
-            </article>
-
-            <article class="community-card reveal">
-              <div class="project-top">
-                <span class="project-number">Events</span>
-                <span class="project-type">UAE &amp; India</span>
-              </div>
-              <div class="community-body">
-                <h3>GoUAE, Cosmoverse &amp; Solana Meetups</h3>
-                <p>Volunteered at the first GoUAE Meetup (Coders HQ), co-hosted the OmniFlix stall at Cosmoverse Dubai, and led the Solana Ecosystem meetup at Brototype.</p>
-              </div>
-              <div class="project-footer">
-                <div class="tags"><span>Go</span><span>Web3</span><span>Community</span></div>
-                <a href="https://www.linkedin.com/in/muhammadfarhankt/recent-activity/all/" target="_blank" rel="noreferrer" aria-label="View community posts on LinkedIn">↗</a>
-              </div>
-            </article>
-
-            <article class="community-card reveal">
-              <div class="project-top">
-                <span class="project-number">Leadership</span>
-                <span class="project-type">2016 – 2019</span>
-              </div>
-              <div class="community-body">
-                <h3>ICFOSS Campus Coordinator</h3>
-                <p>Organized tech events, workshops, and hackathons promoting free and open-source software, Linux, and developer communities. Also completed the UAE Codes Challenge.</p>
-              </div>
-              <div class="project-footer">
-                <div class="tags"><span>FOSS</span><span>Linux</span><span>Mentorship</span></div>
-                <a href="https://www.linkedin.com/in/muhammadfarhankt/" target="_blank" rel="noreferrer" aria-label="View LinkedIn profile">↗</a>
-              </div>
-            </article>
           </div>
         </div>
       </section>
 
-      <section class="videos section container" id="videos">
-        <div class="videos-header reveal">
-          <div class="section-heading">
-            <p class="kicker">05 / Videos</p>
-            <h2>Tutorials &amp; <em>most-watched.</em></h2>
-          </div>
-          <div class="video-controls" aria-label="Scroll videos">
-            <button class="scroll-btn" type="button" data-video-scroll="-1" aria-label="Scroll videos left">←</button>
-            <button class="scroll-btn" type="button" data-video-scroll="1" aria-label="Scroll videos right">→</button>
+      <div class="stripe" aria-hidden="true"></div>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="section-head">
+          <h2 class="section-title">Products I worked on</h2>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-project-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-project-filter="product" aria-pressed="false">Products</button>
+            <button type="button" class="filter-btn" data-project-filter="oss" aria-pressed="false">Open Source</button>
           </div>
         </div>
 
-        <div class="video-row reveal" id="video-row" role="region" aria-label="YouTube tutorials carousel">
-          <a class="video-card" href="https://www.youtube.com/watch?v=TtLIvnCxVZc" target="_blank" rel="noreferrer">
+        <div class="project-list" id="project-list">
+          <article class="project-card spot" data-kind="product">
+            <a class="project-thumb" href="https://hibah.co.in/" target="_blank" rel="noreferrer" aria-label="Open Hibah live site">
+              <img src="assets/projects/hibah.png" alt="Hibah recurring donor operations platform screenshot" loading="lazy" />
+            </a>
+            <div class="project-info">
+              <div class="project-row">
+                <h3><a href="https://hibah.co.in/" target="_blank" rel="noreferrer">Hibah</a></h3>
+                <span class="badge">PRODUCT</span>
+              </div>
+              <p>Recurring donor operations platform replacing spreadsheets with passwordless donor links, manual UPI UTR verification, WhatsApp reminders, and auto-generated gratitude posters.</p>
+              <div class="chip-row">
+                <span class="chip">SaaS</span>
+                <span class="chip">UPI</span>
+                <span class="chip">WhatsApp</span>
+                <a class="row-arrow" href="https://hibah.co.in/" target="_blank" rel="noreferrer">Live ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card spot" data-kind="product">
+            <a class="project-thumb" href="https://pumpos.in/" target="_blank" rel="noreferrer" aria-label="Open PumpOS live site">
+              <img src="assets/projects/pumpos.png" alt="PumpOS petrol pump shift closing software screenshot" loading="lazy" />
+            </a>
+            <div class="project-info">
+              <div class="project-row">
+                <h3><a href="https://pumpos.in/" target="_blank" rel="noreferrer">PumpOS</a></h3>
+                <span class="badge">PRODUCT</span>
+              </div>
+              <p>Independent operating software for Indian petrol pump dealers to close shifts from any phone — tracking nozzles, cash notes, tank dips, UPI, DSR, credit book, and Tally exports.</p>
+              <div class="chip-row">
+                <span class="chip">Operations</span>
+                <span class="chip">GST</span>
+                <span class="chip">Tally</span>
+                <a class="row-arrow" href="https://pumpos.in/" target="_blank" rel="noreferrer">Live ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card spot" data-kind="product">
+            <a class="project-thumb" href="https://nafid.emirateswebfusion.com/" target="_blank" rel="noreferrer" aria-label="Open Nafid POS live site">
+              <img src="assets/projects/nafid.png" alt="Nafid POS retail billing and shop management software screenshot" loading="lazy" />
+            </a>
+            <div class="project-info">
+              <div class="project-row">
+                <h3><a href="https://nafid.emirateswebfusion.com/" target="_blank" rel="noreferrer">Nafid POS</a></h3>
+                <span class="badge">PRODUCT</span>
+              </div>
+              <p>Offline-first retail billing, POS, and shop management ecosystem with cloud sync, retail/wholesale pricing tiers, combo offers, inventory tracking, and GST exports.</p>
+              <div class="chip-row">
+                <span class="chip">POS</span>
+                <span class="chip">Offline-first</span>
+                <span class="chip">GST Billing</span>
+                <a class="row-arrow" href="https://nafid.emirateswebfusion.com/" target="_blank" rel="noreferrer">Live ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card spot" data-kind="product">
+            <a class="project-thumb" href="https://speedtype-dash.vercel.app/s/speedtype-main" target="_blank" rel="noreferrer" aria-label="Open SpeedType Dash live site">
+              <img src="assets/projects/speedtype.png" alt="SpeedType Main typing centre public services portal screenshot" loading="lazy" />
+            </a>
+            <div class="project-info">
+              <div class="project-row">
+                <h3><a href="https://speedtype-dash.vercel.app/s/speedtype-main" target="_blank" rel="noreferrer">SpeedType Dash</a></h3>
+                <span class="badge">PRODUCT</span>
+              </div>
+              <p>Typing centre management software and public service portal for UAE visa applications, company licensing, and PRO services with search, category filters, and WhatsApp inquiries.</p>
+              <div class="chip-row">
+                <span class="chip">Web App</span>
+                <span class="chip">Service Portal</span>
+                <span class="chip">Workflows</span>
+                <a class="row-arrow" href="https://speedtype-dash.vercel.app/s/speedtype-main" target="_blank" rel="noreferrer">Live ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card spot" data-kind="product">
+            <a class="project-thumb" href="https://kufu-test.indiasouthcentral.cloudapp.azure.com/app/discover" target="_blank" rel="noreferrer" aria-label="Open Kufu Matrimony live site">
+              <img src="assets/projects/kufu.png" alt="Kufu Matrimony profile discovery and search filters screenshot" loading="lazy" />
+            </a>
+            <div class="project-info">
+              <div class="project-row">
+                <h3><a href="https://kufu-test.indiasouthcentral.cloudapp.azure.com/app/discover" target="_blank" rel="noreferrer">Kufu Matrimony</a></h3>
+                <span class="badge">PRODUCT</span>
+              </div>
+              <p>Privacy-first matchmaking platform with multi-criteria discovery filters (religion, age, height, Kerala districts), WhatsApp OTP &amp; Google sign-in, and gated photos and contact info.</p>
+              <div class="chip-row">
+                <span class="chip">Matrimony</span>
+                <span class="chip">Privacy-first</span>
+                <span class="chip">Azure</span>
+                <a class="row-arrow" href="https://kufu-test.indiasouthcentral.cloudapp.azure.com/app/discover" target="_blank" rel="noreferrer">Live ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card-compact spot" data-kind="oss">
+            <div class="project-info">
+              <div class="project-row">
+                <h3><a href="https://github.com/muhammadfarhankt/NFT-Bidding-Platform" target="_blank" rel="noreferrer">NFT Bidding Platform</a></h3>
+                <span class="badge badge-muted">OPEN SOURCE</span>
+              </div>
+              <p>Clean Architecture NFT marketplace microservice to mint, sell, buy, and re-sell digital assets with GCS, Razorpay, gRPC, MongoDB, and GKE deployment.</p>
+              <div class="chip-row">
+                <span class="chip">Golang</span>
+                <span class="chip">gRPC</span>
+                <span class="chip">Kubernetes</span>
+                <span class="chip">GCP</span>
+                <a class="row-arrow" href="https://github.com/muhammadfarhankt/NFT-Bidding-Platform" target="_blank" rel="noreferrer">Repo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card-compact spot" data-kind="oss">
+            <div class="project-info">
+              <div class="project-row">
+                <h3><a href="https://github.com/muhammadfarhankt/NFT_Arena" target="_blank" rel="noreferrer">NFT Arena</a></h3>
+                <span class="badge badge-muted">OPEN SOURCE</span>
+              </div>
+              <p>E-commerce NFT selling platform built with Node.js, Express.js, and MongoDB, hosted on AWS EC2 with Razorpay payment integration.</p>
+              <div class="chip-row">
+                <span class="chip">Node.js</span>
+                <span class="chip">MongoDB</span>
+                <span class="chip">AWS EC2</span>
+                <a class="row-arrow" href="https://github.com/muhammadfarhankt/NFT_Arena" target="_blank" rel="noreferrer">Repo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card-compact spot" data-kind="oss">
+            <div class="project-info">
+              <div class="project-row">
+                <h3><a href="https://github.com/muhammadfarhankt/Data-Structures-Algoithms-Resource-for-Beginners" target="_blank" rel="noreferrer">DSA Roadmap</a></h3>
+                <span class="badge badge-muted">OPEN SOURCE</span>
+              </div>
+              <p>Beginner-friendly 112-problem DSA and LeetCode learning path ordered by increasing complexity, used by developers and mentees.</p>
+              <div class="chip-row">
+                <span class="chip">Golang</span>
+                <span class="chip">Algorithms</span>
+                <span class="chip">LeetCode</span>
+                <a class="row-arrow" href="https://github.com/muhammadfarhankt/Data-Structures-Algoithms-Resource-for-Beginners" target="_blank" rel="noreferrer">Repo ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <a class="row-footer-link" href="https://github.com/muhammadfarhankt?tab=repositories" target="_blank" rel="noreferrer">View all repositories on GitHub →</a>
+      </section>
+
+      <div class="stripe" aria-hidden="true"></div>
+
+      <!-- EXPERIENCE & EDUCATION -->
+      <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="exp-list">
+          <div class="exp-item">
+            <div class="exp-head">
+              <div>
+                <h3>Software Engineer</h3>
+                <p class="exp-org">Emirates Web Fusion · Abu Dhabi, UAE</p>
+              </div>
+              <span class="exp-date">Jun 2025 – Present</span>
+            </div>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <div>
+                <h3>Tech YouTuber</h3>
+                <p class="exp-org">Tech Doctor Malayalam · Self-employed</p>
+              </div>
+              <span class="exp-date">Aug 2019 – Present</span>
+            </div>
+            <p class="exp-desc">Beginner-friendly programming, LeetCode, and networking tutorials in Malayalam for 5K+ subscribers.</p>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <div>
+                <h3>Blockchain Developer</h3>
+                <p class="exp-org">OmniFlix Network · Dubai, UAE (Remote)</p>
+              </div>
+              <span class="exp-date">Oct 2024 – Apr 2025</span>
+            </div>
+            <p class="exp-desc">Migrated the blockchain indexer from Node.js to Golang in the Cosmos ecosystem.</p>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <div>
+                <h3>Junior Software Developer &amp; Intern</h3>
+                <p class="exp-org">Packapeer · Kozhikode &amp; Bengaluru</p>
+              </div>
+              <span class="exp-date">Oct 2022 – Sep 2024</span>
+            </div>
+            <p class="exp-desc">Built an NFT selling platform in Node.js and a Clean Architecture NFT bidding microservice in Golang with gRPC, Docker, Kubernetes, AWS, and GCP.</p>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <div>
+                <h3>Information Technology Staff</h3>
+                <p class="exp-org">AL NOOR · UAE</p>
+              </div>
+              <span class="exp-date">Sep 2021 – Aug 2022</span>
+            </div>
+            <p class="exp-desc">Diagnosed software, hardware, and networking issues on-site and via remote-access systems.</p>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <div>
+                <h3>Junior Network Engineer</h3>
+                <p class="exp-org">World Vision Network</p>
+              </div>
+              <span class="exp-date">Aug 2020 – Jul 2021</span>
+            </div>
+            <p class="exp-desc">Managed optical fiber xPON FTTH/OLT/ONU/ONT systems, Cisco &amp; Huawei gigabit switches, and hosted technical product configuration demos.</p>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <div>
+                <h3>Intern</h3>
+                <p class="exp-org">Keltron IT Education Center · Kozhikode</p>
+              </div>
+              <span class="exp-date">Jul 2019 – Dec 2019</span>
+            </div>
+            <p class="exp-desc">LAMP stack (Linux, Apache, MySQL, PHP), Laravel, WordPress, C, and shell scripting.</p>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <div>
+                <h3>Internship Trainee</h3>
+                <p class="exp-org">Bharat Sanchar Nigam Limited (BSNL)</p>
+              </div>
+              <span class="exp-date">May 2013 – Apr 2015</span>
+            </div>
+            <p class="exp-desc">IT hardware &amp; networking training alongside British Council English communication.</p>
+          </div>
+        </div>
+
+        <h2 class="section-title border-top">Education &amp; Certifications</h2>
+        <div class="exp-list">
+          <div class="exp-item">
+            <div class="exp-head">
+              <div>
+                <h3>Mastery in AI &amp; Software Engineering</h3>
+                <p class="exp-org">42 Abu Dhabi</p>
+              </div>
+              <span class="exp-date">Jun 2025 – Present</span>
+            </div>
+            <p class="exp-desc">Peer-to-peer engineering curriculum focused on building systems from the ground up.</p>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <div>
+                <h3>B.Tech, Information Technology</h3>
+                <p class="exp-org">Government Engineering College Idukki</p>
+              </div>
+              <span class="exp-date">B.Tech</span>
+            </div>
+            <p class="exp-desc">Projects: Disaster &amp; Crisis Management System using IoT; Emergency Patient Shifting System with live ambulance tracking.</p>
+          </div>
+
+          <div class="exp-item">
+            <div class="exp-head">
+              <div>
+                <h3>Aptis English · Student Trainer · Languages</h3>
+                <p class="exp-org">British Council · IT@School Kerala</p>
+              </div>
+              <span class="exp-date">EN · ML · AR</span>
+            </div>
+            <p class="exp-desc">Aptis English Language Test (Mar 2015), High School Student Trainer &amp; Malayalam Typing. Fluent in English, Malayalam, and Arabic.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="stripe" aria-hidden="true"></div>
+
+      <!-- TECH STACK -->
+      <section id="stack">
+        <div class="section-head">
+          <h2 class="section-title">Tech Stack</h2>
+          <div class="filter-bar" role="tablist" aria-label="Filter tech stack">
+            <button type="button" class="filter-btn active" data-stack-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-stack-filter="lang" aria-pressed="false">Languages</button>
+            <button type="button" class="filter-btn" data-stack-filter="backend" aria-pressed="false">Backend</button>
+            <button type="button" class="filter-btn" data-stack-filter="infra" aria-pressed="false">Cloud &amp; Infra</button>
+          </div>
+        </div>
+
+        <div class="stack-chips" id="stack-chips">
+          <span class="stack-chip" data-group="lang">Golang</span>
+          <span class="stack-chip" data-group="lang">Python</span>
+          <span class="stack-chip" data-group="lang">JavaScript / TS</span>
+          <span class="stack-chip" data-group="lang">C / C++</span>
+          <span class="stack-chip" data-group="lang">SQL</span>
+          <span class="stack-chip" data-group="backend">Gin</span>
+          <span class="stack-chip" data-group="backend">GORM</span>
+          <span class="stack-chip" data-group="backend">Node.js</span>
+          <span class="stack-chip" data-group="backend">Express.js</span>
+          <span class="stack-chip" data-group="backend">PostgreSQL</span>
+          <span class="stack-chip" data-group="backend">MongoDB</span>
+          <span class="stack-chip" data-group="backend">REST APIs</span>
+          <span class="stack-chip" data-group="backend">gRPC</span>
+          <span class="stack-chip" data-group="backend">Web3 / Cosmos</span>
+          <span class="stack-chip" data-group="infra">AWS</span>
+          <span class="stack-chip" data-group="infra">GCP</span>
+          <span class="stack-chip" data-group="infra">Docker</span>
+          <span class="stack-chip" data-group="infra">Kubernetes</span>
+          <span class="stack-chip" data-group="infra">CI/CD</span>
+          <span class="stack-chip" data-group="infra">NGINX</span>
+          <span class="stack-chip" data-group="infra">Linux</span>
+          <span class="stack-chip" data-group="infra">Git &amp; GitHub</span>
+          <span class="stack-chip" data-group="infra">CCNA / FTTH</span>
+        </div>
+      </section>
+
+      <div class="stripe" aria-hidden="true"></div>
+
+      <!-- GITHUB ACTIVITY -->
+      <section id="github">
+        <h2 class="section-title">GitHub Activity</h2>
+        <div class="section-body">
+          <p class="mono-label">@muhammadfarhankt</p>
+          <div class="gh-graph" id="gh-graph" role="img" aria-label="GitHub contribution graph"></div>
+          <p class="mono-label gh-total" id="gh-total">Loading contributions…</p>
+        </div>
+      </section>
+
+      <div class="stripe" aria-hidden="true"></div>
+
+      <!-- VIDEOS -->
+      <section id="videos">
+        <div class="section-head">
+          <h2 class="section-title">Videos</h2>
+          <div class="video-head-actions">
+            <a class="channel-pill" href="https://www.youtube.com/@TechDoctorMalayalam/videos" target="_blank" rel="noreferrer">
+              <span class="play-dot" aria-hidden="true"></span>
+              @TechDoctorMalayalam · 5K+ ↗
+            </a>
+            <div class="scroll-btns" aria-label="Scroll videos">
+              <button type="button" class="scroll-btn" data-video-scroll="-1" aria-label="Scroll left">←</button>
+              <button type="button" class="scroll-btn" data-video-scroll="1" aria-label="Scroll right">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-row" id="video-row" role="region" aria-label="YouTube tutorials carousel">
+          <a class="video-card spot" href="https://www.youtube.com/watch?v=TtLIvnCxVZc" target="_blank" rel="noreferrer">
             <div class="video-thumb">
               <img src="https://i.ytimg.com/vi/TtLIvnCxVZc/hqdefault.jpg" alt="Leetcode tutorial for beginners malayalam | Detailed problem solving malayalam" loading="lazy" />
               <span class="play-badge" aria-hidden="true">▶</span>
             </div>
             <div class="video-meta">
               <h3>Leetcode tutorial for beginners malayalam | Detailed problem solving malayalam</h3>
-              <p>11K views · Featured tutorial</p>
+              <p>11K views · Featured</p>
             </div>
           </a>
 
-          <a class="video-card" href="https://www.youtube.com/watch?v=Dey5ALc3GmA" target="_blank" rel="noreferrer">
+          <a class="video-card spot" href="https://www.youtube.com/watch?v=Dey5ALc3GmA" target="_blank" rel="noreferrer">
             <div class="video-thumb">
               <img src="https://i.ytimg.com/vi/Dey5ALc3GmA/hqdefault.jpg" alt="How to Configure Broadband FTTH ONT ONU Modem in Kerala Vision BSNL Malayalam" loading="lazy" />
               <span class="play-badge" aria-hidden="true">▶</span>
             </div>
             <div class="video-meta">
               <h3>ഇത്രേം സിമ്പിളായിനോ How to Configure Broadband FTTH ONT ONU Modem in Kerala Vision BSNL Malayalam</h3>
-              <p>56K views · Most popular</p>
+              <p>56K views · Popular</p>
             </div>
           </a>
 
-          <a class="video-card" href="https://www.youtube.com/watch?v=nPSeDUXOork" target="_blank" rel="noreferrer">
+          <a class="video-card spot" href="https://www.youtube.com/watch?v=nPSeDUXOork" target="_blank" rel="noreferrer">
             <div class="video-thumb">
               <img src="https://i.ytimg.com/vi/nPSeDUXOork/hqdefault.jpg" alt="Budget 4K Smart TV | TCL UHD 4K Android TV Malayalam Review" loading="lazy" />
               <span class="play-badge" aria-hidden="true">▶</span>
             </div>
             <div class="video-meta">
               <h3>Budget 4K Smart TV | 3 Years Warranty | വിലക്കുറവിൽ അടിപൊളി TCL UHD 4K Android TV Malayalam Review</h3>
-              <p>30K views · Most popular</p>
+              <p>30K views · Popular</p>
             </div>
           </a>
 
-          <a class="video-card" href="https://www.youtube.com/watch?v=kAj7aDOV0rM" target="_blank" rel="noreferrer">
+          <a class="video-card spot" href="https://www.youtube.com/watch?v=kAj7aDOV0rM" target="_blank" rel="noreferrer">
             <div class="video-thumb">
               <img src="https://i.ytimg.com/vi/kAj7aDOV0rM/hqdefault.jpg" alt="C Pattern Malayalam Tutorial | F E Pattern Detailed Video Part 2" loading="lazy" />
               <span class="play-badge" aria-hidden="true">▶</span>
             </div>
             <div class="video-meta">
               <h3>C Pattern Malayalam Tutorial | F E Pattern C Programming Pattern Malayalam Detailed Video | Part 2</h3>
-              <p>29K views · Most popular</p>
+              <p>29K views · Popular</p>
             </div>
           </a>
 
-          <a class="video-card" href="https://www.youtube.com/watch?v=VoOjD2Dg-G4" target="_blank" rel="noreferrer">
+          <a class="video-card spot" href="https://www.youtube.com/watch?v=VoOjD2Dg-G4" target="_blank" rel="noreferrer">
             <div class="video-thumb">
               <img src="https://i.ytimg.com/vi/VoOjD2Dg-G4/hqdefault.jpg" alt="Voter List check tutorial Malayalam" loading="lazy" />
               <span class="play-badge" aria-hidden="true">▶</span>
             </div>
             <div class="video-meta">
               <h3>ലോക്സഭ ഇലക്ഷന് Voter List പോരുണ്ടോയെന്ന് ചെക്ക് ചെയ്യാം | പോളിംഗ് ബൂത്ത് സീരിയല് നമ്പര് നോക്കാം</h3>
-              <p>632 views · Latest upload</p>
+              <p>632 views · Upload</p>
             </div>
           </a>
         </div>
-
-        <a class="text-link video-channel-link reveal" href="https://www.youtube.com/@TechDoctorMalayalam/videos" target="_blank" rel="noreferrer">
-          <svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8ZM9.6 15.6V8.4l6.25 3.6-6.25 3.6Z" fill="currentColor" />
-          </svg>
-          Visit Tech Doctor Malayalam on YouTube <span>↗</span>
-        </a>
       </section>
 
-      <section class="stack section container" id="stack">
-        <div class="section-heading reveal">
-          <p class="kicker">06 / Toolbox</p>
-          <h2>Tools for <em>building.</em></h2>
-        </div>
-        <div class="stack-grid reveal">
-          <div class="stack-column">
-            <h3>Languages</h3>
-            <ul><li>Golang</li><li>JavaScript / TypeScript</li><li>Python</li><li>C / C++</li></ul>
-          </div>
-          <div class="stack-column">
-            <h3>Backend &amp; Data</h3>
-            <ul><li>Node.js &amp; Express</li><li>Gin &amp; GORM</li><li>PostgreSQL &amp; MongoDB</li><li>REST &amp; gRPC</li><li>Web3 / Cosmos</li></ul>
-          </div>
-          <div class="stack-column">
-            <h3>Cloud &amp; Infrastructure</h3>
-            <ul><li>AWS &amp; GCP</li><li>Docker &amp; Kubernetes</li><li>CI/CD &amp; NGINX</li><li>Linux &amp; Optical Networking (CCNA)</li><li>Git &amp; GitHub</li></ul>
-          </div>
-        </div>
+      <div class="stripe" aria-hidden="true"></div>
+
+      <!-- WRITING & COMMUNITY -->
+      <section id="writing">
+        <h2 class="section-title">Writing &amp; Community</h2>
+        <ul class="write-list">
+          <li>
+            <a class="write-row" href="https://www.linkedin.com/pulse/why-golang-written-itself-muhammad-farhan-kt-rrnbc/" target="_blank" rel="noreferrer">
+              <span class="write-title">Why is Golang written in Golang itself?</span>
+              <span class="write-date">Dec 2023</span>
+            </a>
+          </li>
+          <li>
+            <a class="write-row" href="https://www.linkedin.com/in/muhammadfarhankt/recent-activity/all/" target="_blank" rel="noreferrer">
+              <span class="write-title">Speaker — “5 Whys of CTF” @ Khalifa University × Leetsec</span>
+              <span class="write-date">Speaking</span>
+            </a>
+          </li>
+          <li>
+            <a class="write-row" href="https://www.linkedin.com/in/muhammadfarhankt/recent-activity/all/" target="_blank" rel="noreferrer">
+              <span class="write-title">1st Place — Exploit3rs CTF Workshop @ 42 Abu Dhabi</span>
+              <span class="write-date">Award</span>
+            </a>
+          </li>
+          <li>
+            <a class="write-row" href="https://www.linkedin.com/in/muhammadfarhankt/recent-activity/all/" target="_blank" rel="noreferrer">
+              <span class="write-title">GoUAE Meetup · Cosmoverse Dubai · Solana Meetup @ Brototype</span>
+              <span class="write-date">Events</span>
+            </a>
+          </li>
+          <li>
+            <a class="write-row" href="https://www.linkedin.com/in/muhammadfarhankt/" target="_blank" rel="noreferrer">
+              <span class="write-title">ICFOSS Campus Coordinator — FOSS workshops &amp; hackathons</span>
+              <span class="write-date">2016–2019</span>
+            </a>
+          </li>
+        </ul>
       </section>
 
-      <section class="contact section">
-        <div class="container contact-inner reveal">
-          <p class="kicker">07 / Contact</p>
-          <h2>Have a project or<br />just want to <em>talk?</em></h2>
-          <a class="contact-email" href="mailto:farhanlatheefkt@gmail.com">farhanlatheefkt@gmail.com <span>↗</span></a>
+      <div class="stripe" aria-hidden="true"></div>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <div class="section-body contact-body">
+          <p>Open to interesting backend, systems, and AI engineering work. Say hi:</p>
+          <div class="email-row">
+            <a class="email-link" href="mailto:farhanlatheefkt@gmail.com">farhanlatheefkt@gmail.com</a>
+            <button type="button" class="copy-btn" id="copy-email" aria-label="Copy email address">Copy</button>
+          </div>
+          <div class="social-row">
+            <a href="https://github.com/muhammadfarhankt" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/muhammadfarhankt/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://leetcode.com/u/muhammadfarhankt/" target="_blank" rel="noreferrer">LeetCode</a>
+            <a href="https://www.youtube.com/@TechDoctorMalayalam" target="_blank" rel="noreferrer">YouTube</a>
+            <a href="https://www.instagram.com/techdoctormalayalam" target="_blank" rel="noreferrer">Instagram</a>
+            <a href="https://twitter.com/m_farhan_kt" target="_blank" rel="noreferrer">Twitter</a>
+          </div>
         </div>
+        <footer class="footer">
+          <span>© <span id="year"></span> Muhammad Farhan KT</span>
+          <span>Design inspired by <a class="footer-credit" href="https://github.com/salahu01/quietfolio-template" target="_blank" rel="noreferrer">quietfolio</a></span>
+        </footer>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="container footer-inner">
-        <p>© <span id="year"></span> Muhammad Farhan KT</p>
-        <div class="footer-links">
-          <a href="https://github.com/muhammadfarhankt" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://linkedin.com/in/muhammadfarhankt" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="https://www.youtube.com/@TechDoctorMalayalam" target="_blank" rel="noreferrer">YouTube</a>
-          <a href="https://www.instagram.com/techdoctormalayalam" target="_blank" rel="noreferrer">Instagram</a>
-          <a href="https://twitter.com/m_farhan_kt" target="_blank" rel="noreferrer">Twitter</a>
+    <!-- COMMAND PALETTE -->
+    <div class="cmd-backdrop" id="cmd-backdrop" hidden>
+      <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
+        <div class="cmd-input-wrap">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="cmd-input" type="text" placeholder="Jump to section, project, or link…" autocomplete="off" />
+          <kbd class="cmd-esc">ESC</kbd>
         </div>
+        <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
       </div>
-    </footer>
+    </div>
 
+    <canvas id="cursor-fx" class="cursor-fx" aria-hidden="true"></canvas>
     <script src="script.js"></script>
   </body>
 </html>
