@@ -1,6 +1,6 @@
 # Muhammad Farhan KT — Portfolio
 
-Personal portfolio website for Muhammad Farhan KT, a backend engineer and Golang developer based in the UAE.
+Personal portfolio website for Muhammad Farhan KT, a software engineer based in the UAE.
 
 **Live site:** [muhammadfarhankt.me](https://muhammadfarhankt.me)
 
