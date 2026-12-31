@@ -295,6 +295,30 @@ img {
   color: var(--accent);
 }
 
+.reveal-line {
+  display: block;
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  transform: translateX(-8px);
+  animation: wipeInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-line-1 {
+  animation-delay: 0.12s;
+}
+
+.reveal-line-2 {
+  animation-delay: 0.58s;
+}
+
+@keyframes wipeInLeft {
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .loc-pin {
   flex-shrink: 0;
   opacity: 0.85;
@@ -1408,6 +1432,12 @@ img {
   }
   .rec-dot {
     animation: none;
+  }
+  .reveal-line {
+    animation: none;
+    clip-path: none;
+    opacity: 1;
+    transform: none;
   }
   .spot::after {
     display: none;
