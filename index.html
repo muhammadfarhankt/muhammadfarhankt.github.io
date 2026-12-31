@@ -32,7 +32,7 @@
         }
       } catch (e) {}
     </script>
-    <link rel="stylesheet" href="styles.css?v=20261231c" />
+    <link rel="stylesheet" href="styles.css?v=20261231d" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -167,14 +167,10 @@
       <section id="projects">
         <div class="section-head">
           <h2 class="section-title">Products I worked on</h2>
-          <div class="filter-bar" role="tablist" aria-label="Filter projects">
-            <button type="button" class="filter-btn active" data-project-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-project-filter="product" aria-pressed="false">Products</button>
-            <button type="button" class="filter-btn" data-project-filter="oss" aria-pressed="false">Open Source</button>
-          </div>
+          <span class="section-kicker">CLIENT &amp; PRODUCTION</span>
         </div>
 
-        <div class="project-list" id="project-list">
+        <div class="project-list">
           <article class="project-card spot" data-kind="product">
             <a class="project-thumb" href="https://hibah.co.in/" target="_blank" rel="noreferrer" aria-label="Open Hibah live site">
               <img src="assets/projects/hibah.png" alt="Hibah recurring donor operations platform screenshot" loading="lazy" />
@@ -250,8 +246,20 @@
               </div>
             </div>
           </article>
+        </div>
+      </section>
 
-          <article class="project-card spot" data-kind="product">
+      <div class="stripe" aria-hidden="true"></div>
+
+      <!-- PERSONAL PROJECTS -->
+      <section id="personal-projects">
+        <div class="section-head">
+          <h2 class="section-title">Personal Projects</h2>
+          <span class="section-kicker">OPEN SOURCE &amp; EXPERIMENTS</span>
+        </div>
+
+        <div class="project-list">
+          <article class="project-card spot" data-kind="personal">
             <a class="project-thumb" href="https://kufu-test.indiasouthcentral.cloudapp.azure.com/app/discover" target="_blank" rel="noreferrer" aria-label="Open Kufu Matrimony live site">
               <img src="assets/projects/kufu.png" alt="Kufu Matrimony profile discovery and search filters screenshot" loading="lazy" />
             </a>
@@ -270,7 +278,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card-compact spot" data-kind="oss">
+          <article class="project-card project-card-compact spot" data-kind="personal">
             <div class="project-info">
               <div class="project-row">
                 <h3><a href="https://github.com/muhammadfarhankt/NFT-Bidding-Platform" target="_blank" rel="noreferrer">NFT Bidding Platform</a></h3>
@@ -287,7 +295,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card-compact spot" data-kind="oss">
+          <article class="project-card project-card-compact spot" data-kind="personal">
             <div class="project-info">
               <div class="project-row">
                 <h3><a href="https://github.com/muhammadfarhankt/NFT_Arena" target="_blank" rel="noreferrer">NFT Arena</a></h3>
@@ -303,7 +311,7 @@
             </div>
           </article>
 
-          <article class="project-card project-card-compact spot" data-kind="oss">
+          <article class="project-card project-card-compact spot" data-kind="personal">
             <div class="project-info">
               <div class="project-row">
                 <h3><a href="https://github.com/muhammadfarhankt/Data-Structures-Algoithms-Resource-for-Beginners" target="_blank" rel="noreferrer">DSA Roadmap</a></h3>
@@ -325,9 +333,12 @@
 
       <div class="stripe" aria-hidden="true"></div>
 
-      <!-- EXPERIENCE & EDUCATION -->
+      <!-- EXPERIENCE -->
       <section id="experience">
-        <h2 class="section-title">Experience</h2>
+        <div class="section-head">
+          <h2 class="section-title">Experience</h2>
+          <span class="section-kicker">WORK HISTORY</span>
+        </div>
         <div class="exp-list">
           <div class="exp-item">
             <div class="exp-head">
@@ -416,8 +427,16 @@
             <p class="exp-desc">IT hardware &amp; networking training alongside British Council English communication.</p>
           </div>
         </div>
+      </section>
 
-        <h2 class="section-title border-top">Education &amp; Certifications</h2>
+      <div class="stripe" aria-hidden="true"></div>
+
+      <!-- EDUCATION & CERTIFICATIONS -->
+      <section id="education">
+        <div class="section-head">
+          <h2 class="section-title">Education &amp; Certifications</h2>
+          <span class="section-kicker">ACADEMICS &amp; CREDENTIALS</span>
+        </div>
         <div class="exp-list">
           <div class="exp-item">
             <div class="exp-head">
@@ -469,29 +488,29 @@
         </div>
 
         <div class="stack-chips" id="stack-chips">
-          <span class="stack-chip" data-group="lang">Golang</span>
-          <span class="stack-chip" data-group="lang">Python</span>
-          <span class="stack-chip" data-group="lang">JavaScript / TS</span>
-          <span class="stack-chip" data-group="lang">C / C++</span>
-          <span class="stack-chip" data-group="lang">SQL</span>
-          <span class="stack-chip" data-group="backend">Gin</span>
-          <span class="stack-chip" data-group="backend">GORM</span>
-          <span class="stack-chip" data-group="backend">Node.js</span>
-          <span class="stack-chip" data-group="backend">Express.js</span>
-          <span class="stack-chip" data-group="backend">PostgreSQL</span>
-          <span class="stack-chip" data-group="backend">MongoDB</span>
-          <span class="stack-chip" data-group="backend">REST APIs</span>
-          <span class="stack-chip" data-group="backend">gRPC</span>
-          <span class="stack-chip" data-group="backend">Web3 / Cosmos</span>
-          <span class="stack-chip" data-group="infra">AWS</span>
-          <span class="stack-chip" data-group="infra">GCP</span>
-          <span class="stack-chip" data-group="infra">Docker</span>
-          <span class="stack-chip" data-group="infra">Kubernetes</span>
-          <span class="stack-chip" data-group="infra">CI/CD</span>
-          <span class="stack-chip" data-group="infra">NGINX</span>
-          <span class="stack-chip" data-group="infra">Linux</span>
-          <span class="stack-chip" data-group="infra">Git &amp; GitHub</span>
-          <span class="stack-chip" data-group="infra">CCNA / FTTH</span>
+          <span class="stack-chip" data-group="lang"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg" alt="" width="15" height="15" loading="lazy" />Golang</span>
+          <span class="stack-chip" data-group="lang"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" width="15" height="15" loading="lazy" />Python</span>
+          <span class="stack-chip" data-group="lang"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" width="15" height="15" loading="lazy" />JavaScript / TS</span>
+          <span class="stack-chip" data-group="lang"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="" width="15" height="15" loading="lazy" />C / C++</span>
+          <span class="stack-chip" data-group="lang"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="" width="15" height="15" loading="lazy" />SQL</span>
+          <span class="stack-chip" data-group="backend"><span class="tech-dot" aria-hidden="true"></span>Gin</span>
+          <span class="stack-chip" data-group="backend"><span class="tech-dot" aria-hidden="true"></span>GORM</span>
+          <span class="stack-chip" data-group="backend"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" width="15" height="15" loading="lazy" />Node.js</span>
+          <span class="stack-chip" data-group="backend"><img class="tech-ico tech-invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="" width="15" height="15" loading="lazy" />Express.js</span>
+          <span class="stack-chip" data-group="backend"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="" width="15" height="15" loading="lazy" />PostgreSQL</span>
+          <span class="stack-chip" data-group="backend"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg" alt="" width="15" height="15" loading="lazy" />MongoDB</span>
+          <span class="stack-chip" data-group="backend"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="" width="15" height="15" loading="lazy" />REST APIs</span>
+          <span class="stack-chip" data-group="backend"><img class="tech-ico tech-invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/grpc/grpc-plain.svg" alt="" width="15" height="15" loading="lazy" />gRPC</span>
+          <span class="stack-chip" data-group="backend"><span class="tech-dot" aria-hidden="true"></span>Web3 / Cosmos</span>
+          <span class="stack-chip" data-group="infra"><img class="tech-ico tech-invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="" width="15" height="15" loading="lazy" />AWS</span>
+          <span class="stack-chip" data-group="infra"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg" alt="" width="15" height="15" loading="lazy" />GCP</span>
+          <span class="stack-chip" data-group="infra"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" width="15" height="15" loading="lazy" />Docker</span>
+          <span class="stack-chip" data-group="infra"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg" alt="" width="15" height="15" loading="lazy" />Kubernetes</span>
+          <span class="stack-chip" data-group="infra"><img class="tech-ico tech-invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-plain.svg" alt="" width="15" height="15" loading="lazy" />CI/CD</span>
+          <span class="stack-chip" data-group="infra"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg" alt="" width="15" height="15" loading="lazy" />NGINX</span>
+          <span class="stack-chip" data-group="infra"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" width="15" height="15" loading="lazy" />Linux</span>
+          <span class="stack-chip" data-group="infra"><img class="tech-ico" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="15" height="15" loading="lazy" />Git &amp; GitHub</span>
+          <span class="stack-chip" data-group="infra"><span class="tech-dot" aria-hidden="true"></span>CCNA / FTTH</span>
         </div>
       </section>
 
@@ -665,6 +684,6 @@
     </div>
 
     <canvas id="cursor-fx" class="cursor-fx" aria-hidden="true"></canvas>
-    <script src="script.js?v=20261231c"></script>
+    <script src="script.js?v=20261231d"></script>
   </body>
 </html>
