@@ -193,7 +193,7 @@ const commands = [
   { label: "Writing & Community", type: "Section", action: () => location.hash = "#writing" },
   { label: "Contact", type: "Section", action: () => location.hash = "#contact" },
   { label: "Hibah", type: "Product", action: () => window.open("https://hibah.co.in/", "_blank", "noreferrer") },
-  { label: "PumpOS", type: "Product", action: () => window.open("https://pumpos.in/", "_blank", "noreferrer") },
+  { label: "PumpOS", type: "Product", action: () => window.open("https://pumpos.app/", "_blank", "noreferrer") },
   { label: "Nafid POS", type: "Product", action: () => window.open("https://nafid.emirateswebfusion.com/", "_blank", "noreferrer") },
   { label: "SpeedType Dash", type: "Product", action: () => window.open("https://speedtype-dash.vercel.app/s/speedtype-main", "_blank", "noreferrer") },
   { label: "Kufu Matrimony", type: "Product", action: () => window.open("https://kufu-test.indiasouthcentral.cloudapp.azure.com/app/discover", "_blank", "noreferrer") },
