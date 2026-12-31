@@ -278,14 +278,16 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-// Quietfolio-style pixel cursor trail + focus reticle + click sparks (fine pointers only)
+// Quietfolio-style pixel cursor trail + focus reticle + click/tap sparks
+// Fine pointers get full reticle + spotlight + trail + burst; touch devices get smooth pixel trail + tap burst
 (function initCursorFx() {
   const canvas = document.getElementById("cursor-fx");
   if (!canvas) return;
-  if (!window.matchMedia("(pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
+  const isFinePointer = window.matchMedia("(pointer: fine)").matches;
   const PX = 6;
   const TRAIL_MS = 650;
   let w = 0;
@@ -353,8 +355,8 @@ window.addEventListener("keydown", (e) => {
     const light = isLight();
     ctx.globalCompositeOperation = light ? "source-over" : "lighter";
 
-    // Soft spotlight glow
-    if (mouse.inside) {
+    // Soft spotlight glow (fine pointers only)
+    if (isFinePointer && mouse.inside) {
       const g = ctx.createRadialGradient(ring.x, ring.y, 0, ring.x, ring.y, 190);
       g.addColorStop(0, light ? "rgba(60,90,220,0.07)" : "rgba(110,140,255,0.10)");
       g.addColorStop(1, "rgba(0,0,0,0)");
@@ -389,66 +391,53 @@ window.addEventListener("keydown", (e) => {
       ctx.fillRect(Math.round(p.x / 2) * 2, Math.round(p.y / 2) * 2, s, s);
     }
 
-    // Focus reticle
-    ctx.globalCompositeOperation = "source-over";
-    const tx = mouse.hot && mouse.rect ? mouse.rect.left + mouse.rect.width / 2 : mouse.x;
-    const ty = mouse.hot && mouse.rect ? mouse.rect.top + mouse.rect.height / 2 : mouse.y;
-    const tw = mouse.hot && mouse.rect ? mouse.rect.width / 2 + 6 : 11;
-    const th = mouse.hot && mouse.rect ? mouse.rect.height / 2 + 6 : 11;
-    const k = mouse.hot ? 0.28 : 0.35;
-    ring.x += (tx - ring.x) * k;
-    ring.y += (ty - ring.y) * k;
-    ring.w += (tw - ring.w) * 0.25;
-    ring.h += (th - ring.h) * 0.25;
-    ring.a += ((mouse.inside ? 1 : 0) - ring.a) * 0.2;
+    // Focus reticle (fine pointers only)
+    if (isFinePointer) {
+      ctx.globalCompositeOperation = "source-over";
+      const tx = mouse.hot && mouse.rect ? mouse.rect.left + mouse.rect.width / 2 : mouse.x;
+      const ty = mouse.hot && mouse.rect ? mouse.rect.top + mouse.rect.height / 2 : mouse.y;
+      const tw = mouse.hot && mouse.rect ? mouse.rect.width / 2 + 6 : 11;
+      const th = mouse.hot && mouse.rect ? mouse.rect.height / 2 + 6 : 11;
+      const k = mouse.hot ? 0.28 : 0.35;
+      ring.x += (tx - ring.x) * k;
+      ring.y += (ty - ring.y) * k;
+      ring.w += (tw - ring.w) * 0.25;
+      ring.h += (th - ring.h) * 0.25;
+      ring.a += ((mouse.inside ? 1 : 0) - ring.a) * 0.2;
 
-    if (ring.a > 0.02) {
-      ctx.lineWidth = 1.5;
-      ctx.lineCap = "square";
-      ctx.strokeStyle = light ? `rgba(10,10,10,${0.7 * ring.a})` : `rgba(245,245,244,${0.85 * ring.a})`;
-      bracket(ring.x, ring.y, ring.w, ring.h, Math.min(6, ring.w, ring.h));
-      if (!mouse.hot) {
-        ctx.fillStyle = light ? `rgba(10,10,10,${ring.a})` : `rgba(245,245,244,${ring.a})`;
-        ctx.fillRect(mouse.x - 1, mouse.y - 1, 2, 2);
+      if (ring.a > 0.02) {
+        ctx.lineWidth = 1.5;
+        ctx.lineCap = "square";
+        ctx.strokeStyle = light ? `rgba(10,10,10,${0.7 * ring.a})` : `rgba(245,245,244,${0.85 * ring.a})`;
+        bracket(ring.x, ring.y, ring.w, ring.h, Math.min(6, ring.w, ring.h));
+        if (!mouse.hot) {
+          ctx.fillStyle = light ? `rgba(10,10,10,${ring.a})` : `rgba(245,245,244,${ring.a})`;
+          ctx.fillRect(mouse.x - 1, mouse.y - 1, 2, 2);
+        }
       }
-    }
 
-    const settled = Math.abs(tx - ring.x) < 0.3 && Math.abs(ty - ring.y) < 0.3 && Math.abs(tw - ring.w) < 0.3;
-    const idle = !dots.length && !sparks.length && settled && (!mouse.inside ? ring.a < 0.03 : now - lastMove > 1500);
-    if (idle) {
+      const settled = Math.abs(tx - ring.x) < 0.3 && Math.abs(ty - ring.y) < 0.3 && Math.abs(tw - ring.w) < 0.3;
+      const idle = !dots.length && !sparks.length && settled && (!mouse.inside ? ring.a < 0.03 : now - lastMove > 1500);
+      if (idle) {
+        running = false;
+        if (!mouse.inside) ctx.clearRect(0, 0, w, h);
+        return;
+      }
+    } else if (!dots.length && !sparks.length) {
       running = false;
-      if (!mouse.inside) ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, w, h);
       return;
     }
     rafId = requestAnimationFrame(frame);
   }
 
-  window.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch") return;
-    const now = performance.now();
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-    mouse.inside = true;
-    lastMove = now;
-    if (last) addDots(last.x, last.y, e.clientX, e.clientY, now);
-    last = { x: e.clientX, y: e.clientY };
-
-    const el = document.elementFromPoint(e.clientX, e.clientY);
-    const target = el?.closest("a, button, [role='button'], input, summary") || null;
-    mouse.hot = !!target;
-    mouse.rect = target ? target.getBoundingClientRect() : null;
-    start();
-  }, { passive: true });
-
-  window.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "touch") return;
-    const now = performance.now();
+  function spawnBurst(x, y, now) {
     for (let i = 0; i < 16; i++) {
       const a = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
       const sp = 1.2 + Math.random() * 2.6;
       sparks.push({
-        x: e.clientX,
-        y: e.clientY,
+        x,
+        y,
         vx: Math.cos(a) * sp,
         vy: Math.sin(a) * sp,
         born: now,
@@ -459,6 +448,51 @@ window.addEventListener("keydown", (e) => {
     ring.w = 6;
     ring.h = 6;
     start();
+  }
+
+  window.addEventListener("pointermove", (e) => {
+    const now = performance.now();
+    const isTouch = e.pointerType === "touch";
+    if (!isTouch) {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.inside = true;
+      lastMove = now;
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const target = el?.closest("a, button, [role='button'], input, summary") || null;
+      mouse.hot = !!target;
+      mouse.rect = target ? target.getBoundingClientRect() : null;
+    }
+    if (last) addDots(last.x, last.y, e.clientX, e.clientY, now);
+    last = { x: e.clientX, y: e.clientY };
+    start();
+  }, { passive: true });
+
+  window.addEventListener("pointerdown", (e) => {
+    const now = performance.now();
+    last = { x: e.clientX, y: e.clientY };
+    spawnBurst(e.clientX, e.clientY, now);
+  }, { passive: true });
+
+  window.addEventListener("pointerup", () => {
+    if (!isFinePointer) last = null;
+  }, { passive: true });
+
+  window.addEventListener("pointercancel", () => {
+    last = null;
+  }, { passive: true });
+
+  window.addEventListener("touchmove", (e) => {
+    const t = e.touches[0];
+    if (!t) return;
+    const now = performance.now();
+    if (last) addDots(last.x, last.y, t.clientX, t.clientY, now);
+    last = { x: t.clientX, y: t.clientY };
+    start();
+  }, { passive: true });
+
+  window.addEventListener("touchend", () => {
+    last = null;
   }, { passive: true });
 
   document.documentElement.addEventListener("pointerleave", () => {
