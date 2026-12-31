@@ -1295,6 +1295,42 @@ img {
     gap: 14px;
   }
 
+  #personal-projects .project-list {
+    display: flex;
+    gap: 12px;
+    padding: 1.1rem 1.25rem 1.25rem;
+    background: var(--bg);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  #personal-projects .project-list::-webkit-scrollbar {
+    height: 5px;
+  }
+
+  #personal-projects .project-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  #personal-projects .project-list::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 999px;
+  }
+
+  #personal-projects .project-card {
+    flex: 0 0 82vw;
+    max-width: 300px;
+    scroll-snap-align: start;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    padding: 1.1rem;
+  }
+
   .gh-grid,
   .gh-week {
     gap: 3px;
