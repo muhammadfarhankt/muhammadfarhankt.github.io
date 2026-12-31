@@ -295,28 +295,24 @@ img {
   color: var(--accent);
 }
 
+/* Character-by-character typewriter intro animation */
 .reveal-line {
   display: block;
-  clip-path: inset(0 100% 0 0);
-  opacity: 0;
-  transform: translateX(-8px);
-  animation: wipeInLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  min-height: 1.12em;
 }
 
-.reveal-line-1 {
-  animation-delay: 0.12s;
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.85em;
+  margin-left: 2px;
+  vertical-align: -0.08em;
+  background: var(--accent);
+  animation: cursorBlink 0.75s steps(2, start) infinite;
 }
 
-.reveal-line-2 {
-  animation-delay: 0.58s;
-}
-
-@keyframes wipeInLeft {
-  to {
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
-    transform: translateX(0);
-  }
+@keyframes cursorBlink {
+  50% { opacity: 0; }
 }
 
 .loc-pin {
@@ -733,6 +729,9 @@ img {
 }
 
 .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-family: var(--font-mono);
   font-size: 11px;
   padding: 2px 8px;
@@ -740,6 +739,11 @@ img {
   background: var(--chip);
   border-radius: 5px;
   color: var(--muted);
+}
+
+.chip-ico {
+  flex-shrink: 0;
+  opacity: 0.9;
 }
 
 .row-arrow {
