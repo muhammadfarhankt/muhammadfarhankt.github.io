@@ -1,7 +1,7 @@
 // Year
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Typewriter intro animation (respects prefers-reduced-motion)
+// Looping typewriter intro animation (respects prefers-reduced-motion)
 (function initIntroTypewriter() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const line1El = document.querySelector(".reveal-line-1");
@@ -10,36 +10,41 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
   const text1 = line1El.textContent.trim();
   const text2 = line2El.textContent.trim();
-  line1El.textContent = "";
-  line2El.textContent = "";
-
   const cursor = document.createElement("span");
   cursor.className = "typing-cursor";
-  line1El.appendChild(cursor);
 
-  let i = 0;
-  function typeLine1() {
-    if (i < text1.length) {
-      cursor.before(text1[i++]);
-      setTimeout(typeLine1, 34);
-    } else {
-      setTimeout(() => {
-        cursor.remove();
-        line2El.appendChild(cursor);
-        let j = 0;
-        function typeLine2() {
-          if (j < text2.length) {
-            cursor.before(text2[j++]);
-            setTimeout(typeLine2, 38);
-          } else {
-            setTimeout(() => cursor.remove(), 1400);
+  function runCycle() {
+    line1El.textContent = "";
+    line2El.textContent = "";
+    line1El.appendChild(cursor);
+
+    let i = 0;
+    function typeLine1() {
+      if (i < text1.length) {
+        cursor.before(text1[i++]);
+        setTimeout(typeLine1, 36);
+      } else {
+        setTimeout(() => {
+          cursor.remove();
+          line2El.appendChild(cursor);
+          let j = 0;
+          function typeLine2() {
+            if (j < text2.length) {
+              cursor.before(text2[j++]);
+              setTimeout(typeLine2, 40);
+            } else {
+              // Hold the completed headline, then loop smoothly
+              setTimeout(runCycle, 3800);
+            }
           }
-        }
-        typeLine2();
-      }, 260);
+          typeLine2();
+        }, 280);
+      }
     }
+    setTimeout(typeLine1, 180);
   }
-  setTimeout(typeLine1, 120);
+
+  runCycle();
 })();
 
 // Live Abu Dhabi (GST, UTC+4) clock
