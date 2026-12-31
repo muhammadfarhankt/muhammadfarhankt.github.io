@@ -295,6 +295,11 @@ img {
   color: var(--accent);
 }
 
+.loc-pin {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
 .banner-signals {
   margin: 10px 0 0;
   font-family: var(--font-mono);
