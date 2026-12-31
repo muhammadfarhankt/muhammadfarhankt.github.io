@@ -664,6 +664,24 @@ img {
   color: var(--accent);
 }
 
+.badge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.badge-beta {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #f59e0b;
+}
+
+:root[data-theme="light"] .badge-beta {
+  border-color: rgba(180, 83, 9, 0.35);
+  color: #b45309;
+}
+
 .badge-muted {
   border-color: var(--line);
   color: var(--soft);
