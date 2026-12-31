@@ -20,6 +20,13 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 30000);
 
+// Safe GA4 custom event helper
+function trackEvent(name, params) {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", name, params || {});
+  }
+}
+
 // Theme toggle (persisted, no-flash handled in <head>)
 function toggleTheme() {
   const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
@@ -27,6 +34,7 @@ function toggleTheme() {
   try {
     localStorage.setItem("theme", next);
   } catch {}
+  trackEvent("toggle_theme", { theme: next });
 }
 document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
 
@@ -36,6 +44,7 @@ copyBtn?.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText("farhanlatheefkt@gmail.com");
     copyBtn.textContent = "Copied";
+    trackEvent("copy_email");
     setTimeout(() => {
       copyBtn.textContent = "Copy";
     }, 1800);
@@ -88,6 +97,7 @@ stackBtns.forEach((btn) => {
       const show = filter === "all" || chip.dataset.group === filter;
       chip.hidden = !show;
     });
+    trackEvent("filter_stack", { category: filter });
   });
 });
 
@@ -238,6 +248,7 @@ function openCmd() {
   selectedIdx = 0;
   renderCmds();
   cmdInput.focus();
+  trackEvent("open_command_palette");
 }
 
 function closeCmd() {
